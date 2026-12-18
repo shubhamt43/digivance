@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digivance — Computer Classes &amp; Practical Tech Academy</title>
+    <meta
+      name="description"
+      content="Master web engineering, Python data science, UI/UX design, and core computing at Digivance through mentor-led computer labs and real portfolio projects."
+    />
+    <meta property="og:title" content="Digivance — Computer Classes &amp; Practical Tech Academy" />
+    <meta
+      property="og:description"
+      content="Mentor-led computer classes with hands-on labs, structured course tracks, and career-ready project portfolios."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Ambient glass refraction canvas -->
+    <div class="ambient-canvas" aria-hidden="true">
+      <div class="orb orb-cerulean"></div>
+      <div class="orb orb-cobalt"></div>
+      <div class="orb orb-amber"></div>
+      <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Top Navigation Bar (3-zone contract with capsule navigation) -->
+    <header class="site-header" id="top">
+      <div class="header-shell glass-panel">
+        <a href="#overview" class="brand-mark" aria-label="Digivance Home">
+          <svg
+            class="brand-icon"
+            width="28"
+            height="28"
+            viewBox="0 0 28 28"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <rect
+              x="1.5"
+              y="1.5"
+              width="25"
+              height="25"
+              rx="8"
+              fill="url(#digivance-grad)"
+              fill-opacity="0.2"
+              stroke="url(#digivance-stroke)"
+              stroke-width="1.5"
+            />
+            <path
+              d="M9.5 9H14.5C17.2614 9 19.5 11.2386 19.5 14C19.5 16.7614 17.2614 19 14.5 19H9.5V9Z"
+              stroke="#F8FAFC"
+              stroke-width="1.8"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M12.5 14H15.5"
+              stroke="#38BDF8"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+            <defs>
+              <linearGradient id="digivance-grad" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="1" stop-color="#2563EB" />
+              </linearGradient>
+              <linearGradient id="digivance-stroke" x1="2" y1="2" x2="26" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7DD3FC" />
+                <stop offset="1" stop-color="#3B82F6" stop-opacity="0.4" />
+              </linearGradient>
+            </defs>
+          </svg>
+          <span>Digivance</span>
+        </a>
+
+        <nav class="capsule-nav" aria-label="Primary Navigation">
+          <a href="#overview" class="capsule-link is-active" data-nav="overview">Overview</a>
+          <a href="#courses" class="capsule-link" data-nav="courses">Courses</a>
+          <a href="#labs" class="capsule-link" data-nav="labs">Labs</a>
+          <a href="#outcomes" class="capsule-link" data-nav="outcomes">Outcomes</a>
+          <a href="#contact" class="capsule-link" data-nav="contact">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" class="capsule-btn capsule-btn-primary header-cta">Book Free Demo</a>
+          <button
+            type="button"
+            class="capsule-btn capsule-btn-glass mobile-menu-toggle"
+            id="mobileMenuToggle"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="17" x2="20" y2="17"></line>
+            </svg>
+            <span>Menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Capsule Drawer -->
+      <div class="mobile-drawer glass-panel" id="mobileDrawer" hidden>
+        <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+          <a href="#overview" class="mobile-capsule-link">Overview</a>
+          <a href="#courses" class="mobile-capsule-link">Courses</a>
+          <a href="#labs" class="mobile-capsule-link">Labs</a>
+          <a href="#outcomes" class="mobile-capsule-link">Outcomes</a>
+          <a href="#contact" class="mobile-capsule-link">Contact</a>
+          <a href="#contact" class="capsule-btn capsule-btn-primary mobile-drawer-cta">Book Free Demo</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page-main">
+      <!-- Hero Section -->
+      <section class="section hero-section" id="overview">
+        <div class="container">
+          <div class="hero-grid">
+            <div class="hero-content">
+              <p class="kicker-text">Practical Computer Academy · Weekday &amp; Weekend Batches</p>
+              <h1 class="hero-title">Master Modern Computing From Foundations to Production</h1>
+              <p class="hero-subtitle">
+                Digivance trains students, graduates, and working professionals through small-cohort computer labs,
+                live mentor code reviews, and real client-grade capstone projects.
+              </p>
+
+              <div class="hero-cta-row">
+                <a href="#courses" class="capsule-btn capsule-btn-primary">
+                  <span>Explore All Courses</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+                <a href="#contact" class="capsule-btn capsule-btn-glass">Schedule Lab Visit</a>
+              </div>
+
+              <div class="hero-meta-line">
+                <span>Next Cohort: Jan 12, 2027</span>
+                <span aria-hidden="true">·</span>
+                <span>In-Person &amp; Hybrid Labs</span>
+                <span aria-hidden="true">·</span>
+                <span>Verified Certificates</span>
+              </div>
+            </div>
+
+            <div class="hero-media glass-panel">
+              <div class="media-frame">
+                <img
+                  src="./src/assets/images/hero_digivance_lab_1797596438198.jpg"
+                  alt="Students collaborating at dual-monitor workstations inside the Digivance computer lab"
+                  referrerpolicy="no-referrer"
+                  class="hero-img"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <path d="M8 21h8M12 17v4"></path>
+                  </svg>
+                  <span>Digivance Studio Lab</span>
+                </div>
+                <div class="media-scrim"></div>
+                <div class="media-caption glass-subtle">
+                  <span class="caption-title">Digivance Main Computer Lab</span>
+                  <span class="caption-meta">Dual-Monitor Workstations · Live Mentor Desk</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Full-Width KPI Strip -->
+          <div class="kpi-strip glass-panel" aria-label="Academy Performance Metrics">
+            <div class="kpi-item">
+              <div class="kpi-value tabular-nums">2,400+</div>
+              <div class="kpi-label">Graduates trained across 6 computer science tracks</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value tabular-nums">94%</div>
+              <div class="kpi-label">Capstone project completion within cohort timeline</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value tabular-nums">12 : 1</div>
+              <div class="kpi-label">Maximum student-to-instructor ratio per lab session</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-value tabular-nums">100%</div>
+              <div class="kpi-label">Hands-on coding and practical software lab instruction</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Course Listings Section -->
+      <section class="section courses-section" id="courses">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <p class="kicker-text">2027 Curriculum Catalog</p>
+              <h2 class="section-title">Structured Computer Courses Built for Real Careers</h2>
+              <p class="section-description">
+                Filter by discipline or skill level, inspect weekly syllabi, and reserve your seat in an upcoming morning, evening, or weekend batch.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Filter & Search Controls -->
+          <div class="course-toolbar glass-panel">
+            <div class="filter-capsule-group" role="tablist" aria-label="Filter courses by category">
+              <button type="button" class="filter-capsule is-active" data-category="all" role="tab" aria-selected="true">All Courses</button>
+              <button type="button" class="filter-capsule" data-category="web" role="tab" aria-selected="false">Web &amp; Software</button>
+              <button type="button" class="filter-capsule" data-category="data" role="tab" aria-selected="false">Data &amp; Python</button>
+              <button type="button" class="filter-capsule" data-category="design" role="tab" aria-selected="false">UI/UX &amp; Design</button>
+              <button type="button" class="filter-capsule" data-category="core" role="tab" aria-selected="false">Core Computing</button>
+            </div>
+
+            <div class="toolbar-inputs">
+              <div class="search-field">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  type="search"
+                  id="courseSearch"
+                  placeholder="Search courses or tools (e.g. Python, React, Excel)..."
+                  aria-label="Search courses"
+                />
+              </div>
+
+              <select id="levelFilter" class="level-select" aria-label="Filter by difficulty level">
+                <option value="all">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Career Track">Career Track</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="results-summary">
+            <span id="courseCountText" class="tabular-nums">Showing 6 of 6 courses</span>
+          </div>
+
+          <!-- Course Grid (rendered cleanly and enhanced by script.js) -->
+          <div class="courses-grid" id="coursesGrid"></div>
+
+          <!-- Empty State (hidden unless filter yields 0 results) -->
+          <div class="empty-state glass-panel" id="coursesEmptyState" hidden>
+            <h3>No courses match your current filters</h3>
+            <p>Try clearing your search query or switching back to all skill levels.</p>
+            <button type="button" class="capsule-btn capsule-btn-primary" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lab Methodology Section -->
+      <section class="section labs-section" id="labs">
+        <div class="container">
+          <div class="labs-split">
+            <div class="labs-media glass-panel">
+              <div class="media-frame labs-frame">
+                <img
+                  src="./src/assets/images/campus_mentorship_1797596440927.jpg"
+                  alt="Digivance instructor reviewing code alongside a student in a glass-walled studio"
+                  referrerpolicy="no-referrer"
+                  class="labs-img"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="img-fallback" aria-hidden="true">
+                  <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                  <span>1-on-1 Lab Mentorship</span>
+                </div>
+                <div class="media-scrim"></div>
+                <div class="media-caption glass-subtle">
+                  <span class="caption-title">Small-Cohort Studio Format</span>
+                  <span class="caption-meta">Live Debugging · Weekly Portfolio Critiques</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="labs-content glass-panel">
+              <p class="kicker-text">How We Teach</p>
+              <h2 class="section-title">Zero Slide-Deck Lectures. Every Class Is a Working Lab.</h2>
+              <p class="labs-intro">
+                Students learn software engineering and computing by building, breaking, and shipping projects under direct guidance from industry practitioners.
+              </p>
+
+              <div class="methodology-list">
+                <div class="methodology-item">
+                  <h3 class="methodology-heading">01. Guided Daily Lab Hours</h3>
+                  <p>
+                    Each 90-minute session pairs a 20-minute concept briefing with 70 minutes of live workstation practice and immediate debugging feedback.
+                  </p>
+                </div>
+
+                <div class="methodology-item">
+                  <h3 class="methodology-heading">02. Production-Grade Portfolio Projects</h3>
+                  <p>
+                    Every track concludes with 2 to 4 deployed client-ready projects hosted on GitHub Pages or cloud containers—never toy exercises.
+                  </p>
+                </div>
+
+                <div class="methodology-item">
+                  <h3 class="methodology-heading">03. Mock Technical Interviews &amp; Career Reviews</h3>
+                  <p>
+                    Final-month cohorts complete resume audits, live whiteboard problem solving, and structured portfolio walkthroughs for hiring managers.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Outcomes & Student Proof Section -->
+      <section class="section outcomes-section" id="outcomes">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <p class="kicker-text">Verified Graduate Outcomes</p>
+              <h2 class="section-title">Built to Launch Measurable Career Transitions</h2>
+              <p class="section-description">
+                Hear from recent Digivance alumni who turned evening and weekend lab cohorts into software, data, and design roles.
+              </p>
+            </div>
+          </div>
+
+          <div class="outcomes-grid">
+            <article class="testimonial-card glass-panel">
+              <p class="testimonial-meta">Full-Stack Web Engineering · Placed in 5 Weeks</p>
+              <blockquote class="testimonial-quote">
+                “Before Digivance, I had watched dozens of online tutorials without finishing a single real app. Building three full-stack deployments in the evening lab gave me the exact GitHub portfolio that landed my junior developer role.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-name">Aarav Deshmukh</div>
+                <div class="author-role">Frontend Engineer, FinStack Labs</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass-panel">
+              <p class="testimonial-meta">Python &amp; Data Science · Career Switch</p>
+              <blockquote class="testimonial-quote">
+                “Coming from an operations background, SQL and Pandas felt intimidating. Having an instructor check my notebooks line by line during weekend labs helped me automate our reporting pipeline and move into an analyst position.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-name">Priya Nair</div>
+                <div class="author-role">Data Analyst, MetroGrid Commerce</div>
+              </div>
+            </article>
+
+            <article class="testimonial-card glass-panel">
+              <p class="testimonial-meta">UI/UX Design &amp; Prototyping · Freelance Track</p>
+              <blockquote class="testimonial-quote">
+                “The critique sessions transformed how I present spacing, typography, and design systems to clients. Within two months of graduating, I signed three recurring web design retainers using my Digivance capstone.”
+              </blockquote>
+              <div class="testimonial-author">
+                <div class="author-name">Rohan Kulkarni</div>
+                <div class="author-role">Independent Product Designer</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Demo Booking & Contact Section -->
+      <section class="section contact-section" id="contact">
+        <div class="container">
+          <div class="contact-grid">
+            <div class="contact-info glass-panel">
+              <p class="kicker-text">Admissions &amp; Campus Visit</p>
+              <h2 class="section-title">Book a Free Live Demo Class</h2>
+              <p class="contact-lead">
+                Attend a 45-minute live lab session, meet your track mentor, and get a personalized learning roadmap before enrolling.
+              </p>
+
+              <div class="contact-details">
+                <div class="contact-detail-row">
+                  <span class="detail-label">Lab Campus</span>
+                  <span class="detail-value">Suite 402, TechPark Plaza, MG Road, Pune 411001</span>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="detail-label">Batch Schedules</span>
+                  <span class="detail-value tabular-nums">Morning 08:30 AM · Evening 06:30 PM · Weekend 10:00 AM</span>
+                </div>
+                <div class="contact-detail-row">
+                  <span class="detail-label">Admissions Desk</span>
+                  <span class="detail-value tabular-nums">admissions@digivance.edu · +91 98204 51190</span>
+                </div>
+              </div>
+
+              <!-- Persisted Demo Requests Preview (localStorage) -->
+              <div class="saved-inquiries" id="savedInquiriesContainer" hidden>
+                <div class="saved-header">
+                  <span class="detail-label">Your Recent Demo Requests</span>
+                  <button type="button" class="clear-history-btn" id="clearHistoryBtn">Clear</button>
+                </div>
+                <ul class="saved-list" id="savedInquiriesList"></ul>
+              </div>
+            </div>
+
+            <form class="contact-form glass-panel" id="demoBookingForm" novalidate>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="studentName">Full Name</label>
+                  <input type="text" id="studentName" name="studentName" placeholder="e.g. Ananya Sharma" required />
+                  <span class="field-error" id="errorName" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="studentPhone">Phone Number</label>
+                  <input type="tel" id="studentPhone" name="studentPhone" placeholder="e.g. +91 98765 43210" required />
+                  <span class="field-error" id="errorPhone" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="studentEmail">Email Address</label>
+                  <input type="email" id="studentEmail" name="studentEmail" placeholder="you@example.com" required />
+                  <span class="field-error" id="errorEmail" role="alert"></span>
+                </div>
+                <div class="form-field">
+                  <label for="courseSelect">Course Interest</label>
+                  <select id="courseSelect" name="courseSelect" required>
+                    <option value="">Select a program</option>
+                  </select>
+                  <span class="field-error" id="errorCourse" role="alert"></span>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="batchSelect">Preferred Batch Timing</label>
+                <select id="batchSelect" name="batchSelect">
+                  <option value="Weekday Morning (08:30 AM - 10:00 AM)">Weekday Morning (08:30 AM - 10:00 AM)</option>
+                  <option value="Weekday Evening (06:30 PM - 08:00 PM)">Weekday Evening (06:30 PM - 08:00 PM)</option>
+                  <option value="Weekend Intensive (Sat & Sun, 10:00 AM)">Weekend Intensive (Sat &amp; Sun, 10:00 AM)</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="studentGoal">Current Background &amp; Goal (Optional)</label>
+                <textarea
+                  id="studentGoal"
+                  name="studentGoal"
+                  rows="3"
+                  placeholder="Share whether you are a beginner, student, or switching careers..."
+                ></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="capsule-btn capsule-btn-primary submit-btn">Confirm Free Demo Seat</button>
+              </div>
+
+              <div class="form-feedback" id="formFeedback" role="status" aria-live="polite" hidden></div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Quiet Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-shell glass-panel">
+          <div class="footer-brand">
+            <span class="footer-wordmark">Digivance</span>
+            <p class="footer-copy">Practical Computer Classes &amp; Career Engineering Labs.</p>
+          </div>
+          <nav class="footer-links" aria-label="Footer Navigation">
+            <a href="#overview">Overview</a>
+            <a href="#courses">Courses</a>
+            <a href="#labs">Labs</a>
+            <a href="#outcomes">Outcomes</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="footer-legal">
+            <span>&copy; 2027 Digivance Computer Academy</span>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Syllabus & Fee Modal -->
+    <div class="modal-backdrop" id="syllabusModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle" hidden>
+      <div class="modal-card glass-panel">
+        <div class="modal-header">
+          <div>
+            <p class="modal-kicker" id="modalCourseMeta"></p>
+            <h2 class="modal-title" id="modalCourseTitle"></h2>
+          </div>
+          <button type="button" class="capsule-btn capsule-btn-glass modal-close" id="closeModalBtn" aria-label="Close syllabus modal">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+            <span>Close</span>
+          </button>
+        </div>
+
+        <div class="modal-body">
+          <p class="modal-description" id="modalCourseDesc"></p>
+
+          <div class="modal-stats-row">
+            <div class="modal-stat">
+              <span class="detail-label">Tuition Fee</span>
+              <span class="modal-stat-val tabular-nums" id="modalCourseFee"></span>
+            </div>
+            <div class="modal-stat">
+              <span class="detail-label">Next Batch</span>
+              <span class="modal-stat-val tabular-nums" id="modalCourseBatch"></span>
+            </div>
+            <div class="modal-stat">
+              <span class="detail-label">Lead Mentor</span>
+              <span class="modal-stat-val" id="modalCourseMentor"></span>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Weekly Curriculum Breakdown</h3>
+            <ul class="syllabus-modules" id="modalSyllabusList"></ul>
+          </div>
+
+          <div class="modal-section">
+            <h3 class="modal-section-title">Tools &amp; Technologies Covered</h3>
+            <p class="modal-tools-line" id="modalToolsList"></p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="capsule-btn capsule-btn-glass" id="modalDismissBtn">Back to Courses</button>
+          <button type="button" class="capsule-btn capsule-btn-primary" id="modalEnrollBtn">Reserve Seat in This Track</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

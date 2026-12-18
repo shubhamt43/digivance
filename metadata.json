@@ -1,0 +1,6 @@
+{
+  "name": "Digivance — Computer Classes & Tech Academy",
+  "description": "Modern glassmorphism static portfolio website for Digivance computer classes featuring capsule navigation, interactive course listings, syllabus modals, and demo booking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
