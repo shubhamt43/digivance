@@ -478,6 +478,38 @@ function setFieldError(inputEl, errorEl, message) {
   }
 }
 
+const OWNER_WHATSAPP_NUMBER = '917058871148';
+
+function buildWhatsAppMessage(booking) {
+  const lines = [
+    'Hello Digivance Team,',
+    'I would like to book a Free Demo Class.',
+    '',
+    `Name: ${booking.name}`,
+    `Phone: ${booking.phone}`,
+    `Email: ${booking.email}`,
+    `Course: ${booking.course}`,
+    `Preferred Batch: ${booking.batch}`,
+    `Background / Goal: ${booking.goal || 'Not specified'}`,
+  ];
+  return lines.join('\n');
+}
+
+function buildWhatsAppUrl(message) {
+  return `https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function triggerWhatsAppRedirect(url) {
+  const tempLink = document.createElement('a');
+  tempLink.href = url;
+  tempLink.target = '_blank';
+  tempLink.rel = 'noopener noreferrer';
+  tempLink.style.display = 'none';
+  document.body.appendChild(tempLink);
+  tempLink.click();
+  tempLink.remove();
+}
+
 function handleFormSubmit(event) {
   event.preventDefault();
 
@@ -555,8 +587,51 @@ function handleFormSubmit(event) {
     // Ignore storage quota issues in restricted browsers
   }
 
+  const whatsappMessage = buildWhatsAppMessage(booking);
+  const whatsappUrl = buildWhatsAppUrl(whatsappMessage);
+
+  // Render confirmation with direct WhatsApp launch & copy fallback
   formFeedback.className = 'form-feedback is-success';
-  formFeedback.textContent = `Seat reserved for ${nameVal} in ${courseVal} (${batchSelect.value}). Our admissions coordinator will reach out on ${phoneVal}.`;
+  formFeedback.replaceChildren();
+
+  const statusText = document.createElement('p');
+  statusText.style.margin = '0';
+  statusText.textContent = `Seat details ready for ${nameVal} (${courseVal}). Opening WhatsApp to send your inquiry to +91 70588 71148.`;
+
+  const actionRow = document.createElement('div');
+  actionRow.className = 'whatsapp-actions-row';
+
+  const whatsappLink = document.createElement('a');
+  whatsappLink.href = whatsappUrl;
+  whatsappLink.target = '_blank';
+  whatsappLink.rel = 'noopener noreferrer';
+  whatsappLink.className = 'capsule-btn capsule-btn-whatsapp';
+  whatsappLink.textContent = 'Send on WhatsApp (+91 70588 71148)';
+
+  const copyBtn = document.createElement('button');
+  copyBtn.type = 'button';
+  copyBtn.className = 'capsule-btn capsule-btn-glass';
+  copyBtn.style.minHeight = '40px';
+  copyBtn.style.padding = '8px 16px';
+  copyBtn.style.fontSize = '0.85rem';
+  copyBtn.textContent = 'Copy Details';
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(whatsappMessage);
+      copyBtn.textContent = 'Copied';
+      setTimeout(() => {
+        copyBtn.textContent = 'Copy Details';
+      }, 2000);
+    } catch {
+      copyBtn.textContent = 'Copy Unavailable';
+    }
+  });
+
+  actionRow.append(whatsappLink, copyBtn);
+  formFeedback.append(statusText, actionRow);
+
+  // Automatically launch WhatsApp with pre-filled details
+  triggerWhatsAppRedirect(whatsappUrl);
 
   demoBookingForm.reset();
   renderSavedBookings();
